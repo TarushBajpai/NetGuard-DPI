@@ -1,0 +1,16 @@
+
+/DPI-Engine/
+
+.idea/
+*.iml
+
+**/target/
+
+# Uploaded PCAP files
+**/uploads/
+*.pcap
+
+.env
+.env.*
+
+*.log
