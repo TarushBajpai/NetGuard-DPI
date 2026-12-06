@@ -1,7 +1,7 @@
 # NetGuard-DPI
 
-Note that the dpi engine is a seperate project which is used as a maverb deoendency in this project , this project just take that dpi output and present on a web dashboard
-you can find the dpi engine repo here: https://github.com/TarushBajpai/DPI-Engine-Java
+[Note that the dpi engine is a seperate project which is used as a mavern deoendency in this project , this project just take that dpi output and present on a web dashboard
+you can find the dpi engine repo here: https://github.com/TarushBajpai/DPI-Engine-Java]
 
 **A Deep Packet Inspection Engine for Network Traffic Analysis and Security Monitoring**
 
