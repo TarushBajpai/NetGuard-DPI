@@ -1,5 +1,8 @@
 # NetGuard-DPI
 
+Note that the dpi engine is a seperate project which is used as a maverb deoendency in this project , this project just take that dpi output and present on a web dashboard
+you can find the dpi engine repo here: https://github.com/TarushBajpai/DPI-Engine-Java
+
 **A Deep Packet Inspection Engine for Network Traffic Analysis and Security Monitoring**
 
 NetGuard-DPI is a network traffic analysis and security monitoring system that uses Deep Packet Inspection (DPI) to analyze captured network packets, identify communication flows, and detect potentially suspicious network activity.
