@@ -1,0 +1,787 @@
+/* ==========================================
+   GLOBAL STYLES
+========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  background: #0b1120;
+  color: #e2e8f0;
+  font-family: Arial, sans-serif;
+  overflow-x: clip;
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  background: #111827;
+  padding: 25px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  z-index: 1000;
+
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: bold;
+  margin-bottom: 45px;
+  padding-left: 10px;
+}
+
+.brand i {
+  color: #3b82f6;
+  margin-right: 8px;
+}
+
+.brand-highlight {
+  color: #3b82f6;
+}
+
+.sidebar-label {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 0 12px;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.sidebar .nav-link {
+  color: #94a3b8;
+  padding: 13px 14px;
+  border-radius: 7px;
+  margin-bottom: 6px;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background: #1e3a5f;
+  color: #60a5fa;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 15px 10px;
+  border-top: 1px solid #263244;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.status-dot {
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.online-text {
+  float: right;
+  color: #22c55e;
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main-content {
+  flex: none;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  padding-left: 16px;
+  overflow-x: clip;
+}
+
+#overviewSection,
+#captureSessionsSection,
+#networkFlowsSection,
+#securityAlertsSection,
+#securityRulesSection {
+  scroll-margin-top: 20px;
+}
+
+/* ==========================================
+   TOPBAR
+========================================== */
+
+.topbar {
+  min-height: 85px;
+  background: #111827;
+  border-bottom: 1px solid #263244;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  gap: 15px;
+}
+
+.topbar h5 {
+  margin-bottom: 4px;
+}
+
+.topbar small,
+.welcome-section p {
+  color: #94a3b8;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.system-status {
+  color: #22c55e;
+  font-size: 13px;
+}
+
+.profile-icon {
+  font-size: 25px;
+  color: #94a3b8;
+}
+
+/* ==========================================
+   DASHBOARD OVERVIEW
+========================================== */
+
+.dashboard-content {
+  padding: 30px;
+  min-width: 0;
+}
+
+.welcome-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.welcome-section h3 {
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.welcome-section p {
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+
+/* ==========================================
+   STATISTICS CARDS
+========================================== */
+
+.stat-card {
+  background: #111827;
+  border: 1px solid #263244;
+  border-radius: 10px;
+  padding: 22px;
+  min-height: 175px;
+  height: 100%;
+  transition: border-color 0.2s ease;
+}
+
+.stat-card:hover {
+  border-color: #3b82f6;
+}
+
+.stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.blue {
+  color: #60a5fa;
+  background: #1e3a5f;
+}
+
+.purple {
+  color: #c084fc;
+  background: #3b2460;
+}
+
+.green {
+  color: #4ade80;
+  background: #16452f;
+}
+
+.red {
+  color: #f87171;
+  background: #512727;
+}
+
+.stat-card p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.stat-card h3 {
+  font-size: 27px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.stat-card small {
+  color: #64748b;
+}
+
+/* ==========================================
+   DASHBOARD PANELS
+========================================== */
+
+.dashboard-panel {
+  background: #111827;
+  border: 1px solid #263244;
+  border-radius: 10px;
+  padding: 22px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.panel-header h5 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.panel-header small {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.panel-tag {
+  font-size: 10px;
+  color: #60a5fa;
+  background: #1e3a5f;
+  padding: 5px 9px;
+  border-radius: 5px;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   CHARTS
+========================================== */
+
+.chart-container {
+  position: relative;
+  height: 270px;
+  width: 100%;
+  min-width: 0;
+}
+
+.doughnut-container {
+  height: 270px;
+}
+
+/* ==========================================
+   TABLES
+========================================== */
+
+.dashboard-panel .table-responsive {
+  width: 100%;
+  height: 400px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+.custom-table {
+  color: #e2e8f0;
+  margin-bottom: 0;
+  --bs-table-bg: transparent;
+  --bs-table-color: #e2e8f0;
+  --bs-table-border-color: #263244;
+}
+
+.custom-table thead th {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 14px;
+  white-space: nowrap;
+}
+
+.custom-table tbody td {
+  padding: 16px 14px;
+  font-size: 13px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.custom-table tbody tr:hover td {
+  background: #172235;
+}
+
+.empty-state {
+  color: #64748b !important;
+  padding: 35px !important;
+  white-space: normal !important;
+}
+
+/* ==========================================
+   CUSTOM SCROLLBARS
+========================================== */
+
+.sidebar::-webkit-scrollbar,
+.dashboard-panel .table-responsive::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track,
+.dashboard-panel .table-responsive::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+.dashboard-panel .table-responsive::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover,
+.dashboard-panel .table-responsive::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+  /* Compact Sidebar */
+
+  .sidebar {
+    width: 70px;
+    padding: 20px 8px;
+  }
+
+  .brand {
+    font-size: 0;
+    padding-left: 12px;
+  }
+
+  .brand i {
+    font-size: 23px;
+  }
+
+  .brand-highlight,
+  .sidebar-label,
+  .sidebar .nav-link span,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .sidebar .nav-link {
+    display: flex;
+    justify-content: center;
+    padding: 14px 5px;
+  }
+
+  .sidebar .nav-link i {
+    font-size: 20px;
+  }
+
+  /* Main Content */
+
+  .main-content {
+    margin-left: 70px;
+    width: calc(100% - 70px);
+    padding-left: 10px;
+  }
+
+  .dashboard-content {
+    padding: 18px;
+  }
+
+  .topbar {
+    padding: 15px 18px;
+    min-height: 75px;
+  }
+
+  .topbar h5 {
+    font-size: 16px;
+  }
+
+  .topbar small {
+    font-size: 11px;
+  }
+
+  .topbar-right {
+    gap: 10px;
+  }
+
+  .system-status {
+    font-size: 11px;
+  }
+
+  .profile-icon {
+    font-size: 21px;
+  }
+
+  /* Welcome Section */
+
+  .welcome-section {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .welcome-section h3 {
+    font-size: 20px;
+  }
+
+  .welcome-section p {
+    font-size: 13px;
+  }
+
+  /* Panels */
+
+  .dashboard-panel {
+    padding: 16px;
+  }
+
+  .panel-header {
+    margin-bottom: 16px;
+  }
+
+  .chart-container {
+    height: 230px;
+  }
+
+  .doughnut-container {
+    height: 230px;
+  }
+
+  /* Tables */
+
+  .custom-table thead th {
+    padding: 12px;
+  }
+
+  .custom-table tbody td {
+    padding: 13px 12px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN - TABLETS & MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+  /* Sidebar */
+
+  .sidebar {
+    width: 70px;
+    padding: 20px 8px;
+  }
+
+  .brand {
+    font-size: 0;
+    padding-left: 12px;
+    margin-bottom: 35px;
+  }
+
+  .brand i {
+    font-size: 23px;
+    margin-right: 0;
+  }
+
+  .brand-highlight,
+  .sidebar-label,
+  .sidebar .nav-link span,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .sidebar .nav-link {
+    justify-content: center;
+    padding: 14px 5px;
+    gap: 0;
+  }
+
+  .sidebar .nav-link i {
+    font-size: 20px;
+  }
+
+  /* Main Content */
+
+  .main-content {
+    margin-left: 70px;
+    width: calc(100% - 70px);
+    padding-left: 10px;
+  }
+
+  .dashboard-content {
+    padding: 18px;
+  }
+
+  /* Topbar */
+
+  .topbar {
+    min-height: 75px;
+    padding: 12px 16px;
+    gap: 8px;
+  }
+
+  .topbar h5 {
+    font-size: 15px;
+  }
+
+  .topbar small {
+    font-size: 10px;
+  }
+
+  .topbar-right {
+    gap: 9px;
+  }
+
+  .system-status {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .profile-icon {
+    font-size: 21px;
+  }
+
+  /* Welcome Section */
+
+  .welcome-section {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .welcome-section h3 {
+    font-size: 20px;
+  }
+
+  .welcome-section p {
+    font-size: 13px;
+  }
+
+  /* Statistics Cards */
+
+  .stat-card {
+    padding: 18px;
+    min-height: 155px;
+  }
+
+  .stat-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+
+  .stat-card h3 {
+    font-size: 24px;
+  }
+
+  /* Dashboard Panels */
+
+  .dashboard-panel {
+    padding: 16px;
+  }
+
+  .panel-header {
+    margin-bottom: 16px;
+  }
+
+  .panel-header h5 {
+    font-size: 15px;
+  }
+
+  /* Charts */
+
+  .chart-container,
+  .doughnut-container {
+    height: 230px;
+  }
+
+  /* Tables */
+
+  .dashboard-panel .table-responsive {
+    height: 350px;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .custom-table thead th {
+    padding: 12px;
+    font-size: 10px;
+  }
+
+  .custom-table tbody td {
+    padding: 13px 12px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE DEVICES
+========================================== */
+
+@media (max-width: 480px) {
+  /* Main Content */
+
+  .main-content {
+    padding-left: 6px;
+  }
+
+  .dashboard-content {
+    padding: 14px;
+  }
+
+  /* Topbar */
+
+  .topbar {
+    min-height: 70px;
+    padding: 10px 12px;
+  }
+
+  .topbar h5 {
+    font-size: 13px;
+  }
+
+  .topbar small {
+    font-size: 9px;
+  }
+
+  .topbar-right {
+    gap: 7px;
+  }
+
+  .system-status {
+    font-size: 9px;
+  }
+
+  .profile-icon {
+    font-size: 19px;
+  }
+
+  /* Welcome Section */
+
+  .welcome-section h3 {
+    font-size: 18px;
+  }
+
+  .welcome-section p {
+    font-size: 12px;
+  }
+
+  /* Statistics Cards */
+
+  .stat-card {
+    padding: 15px;
+    min-height: 145px;
+  }
+
+  .stat-card h3 {
+    font-size: 22px;
+  }
+
+  .stat-card p {
+    font-size: 12px;
+  }
+
+  /* Dashboard Panels */
+
+  .dashboard-panel {
+    padding: 13px;
+  }
+
+  .panel-header h5 {
+    font-size: 14px;
+  }
+
+  .panel-header small {
+    font-size: 11px;
+  }
+
+  /* Charts */
+
+  .chart-container,
+  .doughnut-container {
+    height: 210px;
+  }
+
+  /* Tables */
+
+  .dashboard-panel .table-responsive {
+    height: 320px;
+  }
+
+  .custom-table thead th {
+    padding: 11px;
+    font-size: 10px;
+  }
+
+  .custom-table tbody td {
+    padding: 12px 10px;
+    font-size: 11px;
+  }
+}

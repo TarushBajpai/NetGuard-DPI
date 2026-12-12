@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>NetGuard-DPI | Network Security Monitoring</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <i class="bi bi-shield-lock-fill"></i>
+          <span>NetGuard<span class="brand-highlight">-DPI</span></span>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <a href="#overviewSection" class="nav-link active">
+          <i class="bi bi-grid-1x2-fill"></i>
+          <span>Overview</span>
+        </a>
+
+        <a href="#captureSessionsSection" class="nav-link">
+          <i class="bi bi-pc-display-horizontal"></i>
+          <span>Capture Sessions</span>
+        </a>
+
+        <a href="#networkFlowsSection" class="nav-link">
+          <i class="bi bi-diagram-3-fill"></i>
+          <span>Network Flows</span>
+        </a>
+
+        <a href="#securityAlertsSection" class="nav-link">
+          <i class="bi bi-shield-exclamation"></i>
+          <span>Security Alerts</span>
+        </a>
+
+        <a href="#securityRulesSection" class="nav-link">
+          <i class="bi bi-sliders"></i>
+          <span>Security Rules</span>
+        </a>
+
+        <div class="sidebar-footer">
+          <div class="status-dot"></div>
+          DPI Engine
+          <span class="online-text">Online</span>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+          <div>
+            <h5>Network Overview</h5>
+            <small>Monitor and analyze your network traffic</small>
+          </div>
+
+          <div class="topbar-right">
+            <span class="system-status">
+              <span class="status-dot"></span>
+              System Active
+            </span>
+
+            <i class="bi bi-person-circle profile-icon"></i>
+          </div>
+        </header>
+
+        <!-- Dashboard Overview -->
+        <section class="dashboard-content" id="overviewSection">
+          <div class="welcome-section">
+            <div>
+              <h3>Dashboard Overview</h3>
+              <p>Here's what's happening across your network.</p>
+            </div>
+
+            <button class="btn btn-primary" id="uploadPcapBtn">
+              <i class="bi bi-upload"></i> Upload PCAP
+            </button>
+
+            <input type="file" id="pcapFileInput" accept=".pcap,.cap" hidden />
+          </div>
+
+          <!-- Statistics Cards -->
+          <div class="row g-3">
+            <div class="col-xl-3 col-md-6">
+              <div class="stat-card">
+                <div class="stat-icon blue">
+                  <i class="bi bi-boxes"></i>
+                </div>
+
+                <p>Total Packets</p>
+                <h3 id="totalPackets">0</h3>
+                <small>Packets analyzed</small>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+              <div class="stat-card">
+                <div class="stat-icon green">
+                  <i class="bi bi-folder2-open"></i>
+                </div>
+
+                <p>Capture Sessions</p>
+                <h3 id="totalSessions">0</h3>
+                <small>Uploaded PCAP files</small>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+              <div class="stat-card">
+                <div class="stat-icon purple">
+                  <i class="bi bi-diagram-3"></i>
+                </div>
+
+                <p>Network Flows</p>
+                <h3 id="totalFlows">0</h3>
+                <small>Tracked connections</small>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+              <div class="stat-card">
+                <div class="stat-icon red">
+                  <i class="bi bi-shield-exclamation"></i>
+                </div>
+
+                <p>Security Alerts</p>
+                <h3 id="totalAlerts">0</h3>
+                <small>Detected threats</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Traffic Analytics -->
+        <div class="row g-3 mt-3">
+          <div class="col-lg-8">
+            <div class="dashboard-panel">
+              <div class="panel-header">
+                <div>
+                  <h5>Network Traffic</h5>
+                  <small>Packets per analyzed flow</small>
+                </div>
+              </div>
+
+              <div class="chart-container">
+                <canvas id="trafficChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="dashboard-panel">
+              <div class="panel-header">
+                <div>
+                  <h5>Protocol Distribution</h5>
+                  <small>Flows grouped by protocol</small>
+                </div>
+              </div>
+
+              <div class="chart-container doughnut-container">
+                <canvas id="protocolChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Capture Sessions -->
+        <div class="dashboard-panel mt-4" id="captureSessionsSection">
+          <div class="panel-header">
+            <div>
+              <h5>Capture Sessions</h5>
+              <small>All uploaded PCAP files and their analysis status</small>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table custom-table">
+              <thead>
+                <tr>
+                  <th>Session ID</th>
+                  <th>File Name</th>
+                  <th>Total Packets</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="sessionsTable">
+                <tr>
+                  <td colspan="4" class="text-center empty-state">
+                    No capture sessions available.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Network Flows -->
+        <div class="dashboard-panel mt-4" id="networkFlowsSection">
+          <div class="panel-header">
+            <div>
+              <h5>Network Flows</h5>
+              <small>All analyzed network connections</small>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table custom-table">
+              <thead>
+                <tr>
+                  <th>Flow ID</th>
+                  <th>Source</th>
+                  <th>Destination</th>
+                  <th>Protocol</th>
+                  <th>Packets</th>
+                  <th>Total Bytes</th>
+                </tr>
+              </thead>
+
+              <tbody id="flowsTable">
+                <tr>
+                  <td colspan="6" class="text-center empty-state">
+                    No network flows available. Upload and analyze a PCAP file.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Security Alerts -->
+        <div class="dashboard-panel mt-4" id="securityAlertsSection">
+          <div class="panel-header">
+            <div>
+              <h5>Security Alerts</h5>
+              <small
+                >All detected network threats and suspicious activity</small
+              >
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table custom-table">
+              <thead>
+                <tr>
+                  <th>Alert ID</th>
+                  <th>Message</th>
+                  <th>Severity</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+
+              <tbody id="alertsTable">
+                <tr>
+                  <td colspan="4" class="text-center empty-state">
+                    No security alerts detected.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Security Rules -->
+        <div class="dashboard-panel mt-4" id="securityRulesSection">
+          <div class="panel-header">
+            <div>
+              <h5>Security Rules</h5>
+              <small>Configured rules used for network threat detection</small>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table custom-table">
+              <thead>
+                <tr>
+                  <th>Rule ID</th>
+                  <th>Rule Name</th>
+                  <th>Threshold</th>
+                  <th>Severity</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="rulesTable">
+                <tr>
+                  <td colspan="5" class="text-center empty-state">
+                    Security rules will appear here.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Upload Notification -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+      <div
+        id="uploadToast"
+        class="toast border shadow"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
+        <div class="toast-header">
+          <strong class="me-auto">NetGuard-DPI</strong>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="toast"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <div class="toast-body" id="uploadToastMessage">Upload successful!</div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/dashboard.js?v=3"></script>
+  </body>
+</html>
