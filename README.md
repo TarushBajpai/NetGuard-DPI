@@ -1,74 +1,89 @@
-# NetGuard-DPI
+NetGuard-DPI
 
-[Note that the dpi engine is a seperate project which is used as a mavern deoendency in this project , this project just take that dpi output and present on a web dashboard
-you can find the dpi engine repo here: https://github.com/TarushBajpai/DPI-Engine-Java]
-
-**A Deep Packet Inspection Engine for Network Traffic Analysis and Security Monitoring**
+Deep Packet Inspection Engine for Network Traffic Analysis and Security Monitoring
 
 NetGuard-DPI is a network traffic analysis and security monitoring system that uses Deep Packet Inspection (DPI) to analyze captured network packets, identify communication flows, and detect potentially suspicious network activity.
 
-The system integrates a Java-based DPI Engine with a Spring Boot backend and MySQL database to process uploaded PCAP files, track network flows, generate security alerts, and store analysis results.
+The project integrates a separately developed Java-based DPI Engine with a Spring Boot backend and MySQL database. It allows users to upload PCAP files, process network traffic, track communication flows, generate security alerts, and visualize analysis results through a web-based dashboard.
 
-## Features
+The DPI Engine is maintained as an independent project and integrated into NetGuard-DPI as a Maven dependency.
 
-- **PCAP File Upload:** Upload network packet capture files (`.pcap`) for analysis.
-- **Deep Packet Inspection:** Parse captured packets and extract relevant network information.
-- **Packet Analysis:** Analyze supported network protocols and packet details.
-- **Network Flow Tracking:** Group packets into network flows and calculate traffic statistics.
-- **Security Monitoring:** Apply predefined security rules to identify potentially suspicious traffic.
-- **Alert Generation:** Generate alerts with severity levels when security rules are triggered.
-- **Database Persistence:** Store capture sessions, network flows, security rules, and alerts in MySQL.
-- **Duplicate Analysis Prevention:** Prevent an already analyzed capture session from being analyzed again.
+DPI Engine Repository: "DPI-Engine-Java" (https://github.com/TarushBajpai/DPI-Engine-Java)
 
-## Technology Stack
+Features
 
-| Component | Technology |
-|---|---|
-| Programming Language | Java |
-| Backend Framework | Spring Boot |
-| Build Tool | Maven |
-| Database | MySQL |
-| Database Integration | Spring Data JPA / Hibernate |
-| API Testing | Postman |
-| Packet Capture Format | PCAP |
-| Version Control | Git and GitHub |
+- PCAP File Upload: Upload network packet capture files (".pcap") for analysis.
+- Deep Packet Inspection: Parse captured packets and extract relevant network information.
+- Packet Analysis: Analyze supported network protocols and packet details.
+- Network Flow Tracking: Group packets into network flows and calculate traffic statistics.
+- Security Monitoring: Apply predefined security rules to identify potentially suspicious traffic.
+- Alert Generation: Generate security alerts with severity levels when configured rules are triggered.
+- Database Persistence: Store capture sessions, network flows, security rules, and alerts in MySQL.
+- Web-Based Dashboard: Monitor network traffic, capture sessions, network flows, and security alerts through an interactive dashboard.
+- Traffic Analytics: Visualize network traffic statistics and protocol distribution using charts.
+- Automatic Dashboard Refresh: Periodically refresh dashboard data to display updated analysis results.
+- Duplicate Analysis Prevention: Prevent an already analyzed capture session from being analyzed again.
 
-## System Architecture
+Technology Stack
 
-The application follows this workflow:
+Component| Technology
+Programming Language| Java
+Backend Framework| Spring Boot
+Build Tool| Maven
+Database| MySQL
+Database Integration| Spring Data JPA / Hibernate
+Frontend| HTML, CSS, JavaScript
+UI Framework| Bootstrap 5
+Data Visualization| Chart.js
+API Testing| Postman
+Packet Capture Format| PCAP
+Version Control| Git and GitHub
 
-```text
-          PCAP File Upload
-                 |
-                 v
-        Spring Boot Backend
-                 |
-                 v
+System Architecture
+
+NetGuard-DPI follows a layered architecture in which the DPI Engine handles packet inspection, the Spring Boot backend manages application logic and database operations, and the frontend dashboard presents the analysis results.
+
+Architecture Workflow
+
+             User
+              |
+              v
+       Web Dashboard
+       HTML / CSS / JS
+              |
+              v
+       Spring Boot Backend
+              |
+       PCAP File Upload
+              |
+              v
           DPI Engine
-                 |
-        +--------+--------+
-        |                 |
-        v                 v
-   Packet Parsing    Flow Tracking
-        |                 |
-        +--------+--------+
-                 |
-                 v
-          Security Rules
-                 |
-                 v
-          Alert Generation
-                 |
-                 v
-          MySQL Database
-                 |
-                 v
-       Analysis Results / APIs
-```
+        (Maven Dependency)
+              |
+       +------+------+
+       |             |
+       v             v
+  Packet Parsing  Flow Tracking
+       |             |
+       +------+------+
+              |
+              v
+       Security Analysis
+              |
+              v
+       Alert Generation
+              |
+              v
+         MySQL Database
+              |
+              v
+        REST API Layer
+              |
+              v
+       Web Dashboard
 
-## Project Structure
+Project Structure
 
-```text
 NetGuard-DPI/
 │
 ├── dpi-backend/
@@ -82,57 +97,77 @@ NetGuard-DPI/
 │   │       │       └── service/
 │   │       │
 │   │       └── resources/
-│   │           └── application.properties
+│   │           ├── application.properties
+│   │           └── static/
+│   │               ├── index.html
+│   │               ├── css/
+│   │               │   └── style.css
+│   │               └── js/
+│   │                   └── dashboard.js
 │   │
 │   └── pom.xml
 │
 ├── .gitignore
 └── README.md
-```
 
-The DPI Engine is maintained as a separate Java project and integrated into the backend as a Maven dependency.
+Note: The DPI Engine is maintained in a separate repository and included in the backend as a Maven dependency. Its source code is not duplicated inside this repository.
 
-## Security Rules
+DPI Engine and Security Rules
 
-The current DPI Engine includes predefined rules for detecting:
+The DPI Engine is responsible for inspecting captured network packets, extracting packet information, and tracking network flows.
 
-- **High Traffic:** Detects flows exceeding a configured traffic threshold.
-- **High Packet Rate:** Identifies flows with a high packet transmission rate.
-- **Suspicious Ports:** Flags traffic involving configured suspicious ports.
+The integrated system supports the following security rules:
 
-Generated alerts contain information such as alert type, severity, source IP, destination IP, protocol, and message.
+- High Traffic: Detects network flows exceeding a configured traffic threshold.
+- High Packet Rate: Identifies flows with a high packet transmission rate.
+- Suspicious Ports: Flags traffic involving configured suspicious ports.
 
-## Database Design
+When a security rule is triggered, an alert is generated with information such as alert type, severity, source IP, destination IP, protocol, and message.
 
-The application uses MySQL to store the analysis data.
+Database Design
 
-| Table | Purpose |
-|---|---|
-| `capture_session` | Stores uploaded PCAP file and analysis session information. |
-| `network_flow` | Stores network flow details and traffic statistics. |
-| `security_rule` | Stores security rules and their configurations. |
-| `alert` | Stores security alerts generated during analysis. |
+The application uses MySQL to persist network analysis information.
 
-## REST API Endpoints
+Table| Purpose
+"capture_session"| Stores uploaded PCAP file and analysis session information.
+"network_flow"| Stores network flow details and traffic statistics.
+"security_rule"| Stores security rules and their configurations.
+"alert"| Stores security alerts generated during analysis.
 
-The backend exposes REST APIs for managing capture sessions, network flows, security rules, and alerts.
+Web Dashboard
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/sessions` | Retrieve capture sessions |
-| POST | `/api/sessions/upload` | Upload a PCAP file |
-| POST | `/api/sessions/{id}/analyze` | Analyze an uploaded session |
-| GET | `/api/flows` | Retrieve network flows |
-| GET | `/api/flows/session/{id}` | Retrieve flows for a session |
-| GET | `/api/rules` | Retrieve security rules |
-| POST | `/api/rules` | Create a security rule |
-| GET | `/api/rules/{id}` | Retrieve a specific rule |
-| GET | `/api/alerts` | Retrieve security alerts |
-| GET | `/api/alerts/session/{id}` | Retrieve alerts for a session |
+NetGuard-DPI provides a web-based dashboard served directly by the Spring Boot application.
 
-## Getting Started
+The dashboard includes:
 
-### Prerequisites
+- Overview: Displays key network monitoring statistics.
+- Traffic Analytics: Visualizes network traffic and protocol distribution.
+- Capture Sessions: Displays uploaded PCAP files and their analysis status.
+- Network Flows: Displays identified network communication flows.
+- Security Alerts: Displays alerts generated by security rules.
+- Security Rules: Displays configured security monitoring rules.
+
+Dashboard data is retrieved through backend REST APIs and periodically refreshed.
+
+REST API Endpoints
+
+The Spring Boot backend exposes REST APIs for managing capture sessions, network flows, security rules, and alerts.
+
+Method| Endpoint| Description
+GET| "/api/sessions"| Retrieve capture sessions
+POST| "/api/sessions/upload"| Upload a PCAP file
+POST| "/api/sessions/{id}/analyze"| Analyze an uploaded session
+GET| "/api/flows"| Retrieve network flows
+GET| "/api/flows/session/{id}"| Retrieve flows for a session
+GET| "/api/rules"| Retrieve security rules
+POST| "/api/rules"| Create a security rule
+GET| "/api/rules/{id}"| Retrieve a specific rule
+GET| "/api/alerts"| Retrieve security alerts
+GET| "/api/alerts/session/{id}"| Retrieve alerts for a session
+
+Getting Started
+
+Prerequisites
 
 Make sure you have the following installed:
 
@@ -142,90 +177,93 @@ Make sure you have the following installed:
 - IntelliJ IDEA or another Java IDE
 - Postman (optional, for API testing)
 
-### 1. Clone the Repository
+1. Clone the Repository
 
-```bash
 git clone https://github.com/TarushBajpai/NetGuard-DPI.git
-```
 
-```bash
 cd NetGuard-DPI
-```
 
-### 2. Set Up the Database
+2. Set Up the Database
 
 Create a MySQL database:
 
-```sql
 CREATE DATABASE dpi_engine;
-```
 
-Configure your database connection in:
+Configure the database connection in:
 
-`dpi-backend/src/main/resources/application.properties`
+"dpi-backend/src/main/resources/application.properties"
 
-Use your own MySQL username and password. Do not commit database credentials to GitHub.
+Provide your own database username and password through the environment variables:
 
-### 3. Set Up the DPI Engine
+- "DB_USERNAME"
+- "DB_PASSWORD"
 
-The DPI Engine is maintained separately from this repository.
+Do not commit database credentials to GitHub.
 
-Build and install the DPI Engine into your local Maven repository before running the backend. Ensure its Maven dependency is available to the backend project.
+3. Set Up the DPI Engine
 
-### 4. Run the Backend
+The DPI Engine is maintained separately:
+
+"https://github.com/TarushBajpai/DPI-Engine-Java" (https://github.com/TarushBajpai/DPI-Engine-Java)
+
+Clone the DPI Engine repository and build and install it into your local Maven repository:
+
+git clone https://github.com/TarushBajpai/DPI-Engine-Java.git
+cd DPI-Engine-Java
+mvn clean install
+
+Ensure that the engine's Maven coordinates match the dependency declared in the backend's "pom.xml".
+
+4. Run the Backend
 
 Navigate to the backend directory:
 
-```bash
-cd dpi-backend
-```
+cd NetGuard-DPI/dpi-backend
 
 Build the application:
 
-```bash
 mvn clean install
-```
 
 Run the Spring Boot application:
 
-```bash
 mvn spring-boot:run
-```
 
-The backend APIs will be available at:
+The application will be available at:
 
-```text
-http://localhost:8080
-```
+Web Dashboard:
 
-## Testing
+http://localhost:8080/
 
-You can use Postman to test the REST APIs.
+Backend APIs:
 
-A typical analysis workflow is:
+http://localhost:8080/api
 
-1. Upload a PCAP file using `/api/sessions/upload`.
+Testing
+
+Postman can be used to test the backend REST APIs.
+
+A typical PCAP analysis workflow is:
+
+1. Upload a PCAP file using "/api/sessions/upload".
 2. Note the generated capture session ID.
-3. Send a POST request to `/api/sessions/{id}/analyze`.
+3. Send a POST request to "/api/sessions/{id}/analyze".
 4. Retrieve the generated network flows.
-5. Retrieve security alerts associated with the session.
+5. Retrieve the security alerts associated with the session.
+6. Open the web dashboard to visualize the analysis results.
 
-## Future Enhancements
+Future Enhancements
 
-- Interactive web-based monitoring dashboard.
 - Real-time network traffic monitoring.
-- Additional intrusion detection rules.
+- Additional intrusion detection and security rules.
 - Advanced traffic visualization and reporting.
 - Enhanced security analysis and alert management.
 
-## Author
 
-**Tarush Bajpai**
 
-B.Tech Computer Science and Engineering
+GitHub: "TarushBajpai" (https://github.com/TarushBajpai)
 
-GitHub: [TarushBajpai](https://github.com/TarushBajpai)
+DPI Engine: "DPI-Engine-Java" (https://github.com/TarushBajpai/DPI-Engine-Java)
 
 ---
 
-*NetGuard-DPI — Deep Packet Inspection for Network Traffic Analysis and Security Monitoring.*
+NetGuard-DPI — Deep Packet Inspection for Network Traffic Analysis and Security Monitoring.
