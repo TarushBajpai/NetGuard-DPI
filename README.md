@@ -258,7 +258,11 @@ Future Enhancements
 - Advanced traffic visualization and reporting.
 - Enhanced security analysis and alert management.
 
+Author
 
+Tarush Bajpai
+
+B.Tech Computer Science and Engineering
 
 GitHub: "TarushBajpai" (https://github.com/TarushBajpai)
 
